@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Righteous&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            min-height: 100vh;
+            font-family: "Righteous", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #f7f3f3;
+            background-color: black;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        #form {
+            text-align: center;
+        }
+
+        #form input {
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-family: "Righteous", sans-serif;
+        }
+
+
+        #form label {
+            color: rgb(245, 245, 245);
+            font-size: 30px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 25px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.6);
+            color: #ffffff;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: rgb(253, 253, 253);
+        }
+
+
+        .result {
+            background: rgba(250, 250, 250, 0.55);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px 25px;
+            text-align: center;
+            color: #000000;
+            transform: translateY(80px);
+            opacity: 0;
+        }
+
+        .result.show {
+            animation: slideDown 1s ease forwards;
+        }
+
+        h1 {
+            margin-top: 5px;
+        }
+
+        @keyframes slideDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+
+        @media (max-width: 1920px) {
+
+
+            #form input {
+                width: 450px;
+
+                padding: 18px 35px;
+                font-size: 20px;
+            }
+
+            button {
+                padding: 18px 45px;
+                font-size: 20px;
+            }
+
+            .result h1 {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <form id="form" onsubmit="getCityName(); return false">
+        <label for="enterCity">
+            City Name:
+            <br>
+            <br>
+            <input type="text" id="enterCity" required placeholder="Enter City">
+        </label>
+        <br>
+        <br>
+        <label for="enterCity">
+            Country Name:
+            <br>
+            <br>
+            <input type="text" id="enterCountry" required placeholder="Enter Country">
+        </label>
+        <br>
+        <br>
+        <button>
+            Namaz-timing-Check
+        </button>
+    </form>
+    <br>
+    <br>
+    <br>
+    <div id="output">
+        <div class="result">
+        </div>
+    </div>
+
+    <script>
+        function getCityName() {
+            let userCity = document.getElementById("enterCity").value;
+            let userCountry = document.getElementById("enterCountry").value;
+            fetch(`https://api.aladhan.com/v1/timingsByCity?city=${userCity}&country=${userCountry}&method=1`).then(function (res) {
+
+                return res.json()
+
+            }).then(function (response) {
+
+                console.log(response);
+
+                document.getElementById("output").innerHTML = `
+            <div class="result show">
+                <h1>
+                    Fajr: ${response.data.timings.Fajr}
+                    <br>
+                    Sunrise: ${response.data.timings.Sunrise}<br>
+                    Zuhr: ${response.data.timings.Dhuhr}<br>
+                    Asr: ${response.data.timings.Asr}<br>
+                    Sunset: ${response.data.timings.Sunset}<br>
+                    Maghrib: ${response.data.timings.Maghrib}<br>
+                    Isha: ${response.data.timings.Isha}<br>
+                    Imsak: ${response.data.timings.Imsak}<br>
+                    Midnight: ${response.data.timings.Midnight}<br>
+                    Firstthird: ${response.data.timings.Firstthird}<br>
+                    Lastthird: ${response.data.timings.Lastthird}<br>
+                </h1>
+            
+                    
+        
+                
+                <br>
+                <h1>Latitude: <b>${response.data.meta.latitude}</b></h1>
+                <h1>Longitude: <b>${response.data.meta.longitude}</b></h1>
+        
+            </div>`
+
+
+            })
+                .catch(error => {
+                    alert("Something went wrong");
+                    console.log(error);
+                });
+        }
+    </script>
+
+
+
+</body>
+
+</html>
